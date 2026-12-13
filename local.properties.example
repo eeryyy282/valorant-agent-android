@@ -1,0 +1,2 @@
+## Copy this key into your local.properties file (do not commit local.properties)
+API_KEY_NEWS_API=your_newsapi_key_here

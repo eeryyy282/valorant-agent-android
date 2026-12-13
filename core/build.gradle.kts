@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.jetbrains.kotlin.android)
@@ -5,6 +7,14 @@ plugins {
     id("kotlin-parcelize")
     id("org.jlleitschuh.gradle.ktlint")
 }
+
+val localProperties = Properties().apply {
+    val localPropertiesFile = rootProject.file("local.properties")
+    if (localPropertiesFile.exists()) {
+        localPropertiesFile.inputStream().use { load(it) }
+    }
+}
+val newsApiKey = localProperties.getProperty("API_KEY_NEWS_API", "")
 
 ktlint {
     verbose.set(true)
@@ -38,7 +48,7 @@ android {
         buildConfigField(
             "String",
             "API_KEY_NEWS_API",
-            "\"7b2e03697c0140789605db598c8898a6\""
+            "\"$newsApiKey\""
         )
     }
 
